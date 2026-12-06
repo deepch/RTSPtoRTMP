@@ -2,3 +2,6 @@
 .idea/
 
 bin/
+/dist/
+/rtsptortmp
+/rtsptortmp.exe
