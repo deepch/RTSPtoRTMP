@@ -36,29 +36,37 @@ is doing.
 
 ## Quick start
 
-Requires Go 1.26 or newer.
+Download the archive for your system from
+[Releases](https://github.com/deepch/RTSPtoRTMP/releases/latest), unpack it, put your camera URL into
+`config.json` and start it:
+
+```bash
+tar -xzf rtsptortmp_v1.0.0_linux_amd64.tar.gz
+cd rtsptortmp_v1.0.0_linux_amd64
+./rtsptortmp
+```
+
+Open <http://127.0.0.1:8083> to see how the pushes are going.
+
+There are builds for Linux (x86, ARM, MIPS, RISC-V and more), Windows, macOS, FreeBSD,
+OpenBSD and NetBSD ([which archive](doc/guide.md#download)).
+Each binary is self-contained: the web UI is embedded, nothing else is
+needed. `./rtsptortmp -version` prints the version.
+
+Docker, for `linux/amd64`, `linux/arm64` and `linux/arm/v7`:
+
+```bash
+docker run -d --restart unless-stopped -p 8083:8083 \
+  -v $PWD/config.json:/app/config.json ghcr.io/deepch/rtsptortmp
+```
+
+From source, with Go 1.26 or newer:
 
 ```bash
 git clone https://github.com/deepch/RTSPtoRTMP
 cd RTSPtoRTMP
-# put the camera URL and your stream URL + key into config.json
-go run .
-```
-
-Open <http://127.0.0.1:8083> to see how the pushes are going. The web
-UI is embedded into the binary:
-
-```bash
-CGO_ENABLED=0 go build -o rtsptortmp .
+make build        # or: go run .
 ./rtsptortmp -config /etc/rtsptortmp.json
-```
-
-Docker:
-
-```bash
-docker build -t rtsptortmp .
-docker run -d --restart unless-stopped -p 8083:8083 \
-  -v $PWD/config.json:/app/config.json rtsptortmp
 ```
 
 ## How it works
@@ -159,12 +167,19 @@ server.
 ## Development
 
 ```bash
-go test -race ./...
+make check        # gofmt, go vet, tests with the race detector
+make dist         # release archives for every platform in dist/
+make help         # all targets
 ```
 
 The push tests publish to `ffmpeg -listen 1` acting as an RTMP server and
 check what it received with `ffprobe` (skipped when ffmpeg is not
 installed).
+
+A release is a tag: `git tag v1.2.3 && git push origin v1.2.3`. The
+Release workflow tests, builds the archives for every platform, attaches
+them with `SHA256SUMS` to a GitHub release and pushes the Docker image
+to `ghcr.io/deepch/rtsptortmp` (tags `1.2.3`, `1.2`, `1`, `latest`).
 
 ## License
 

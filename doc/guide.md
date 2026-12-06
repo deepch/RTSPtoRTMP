@@ -16,26 +16,60 @@ inside is in [architecture.md](architecture.md), the status API in
 
 ## Install
 
+### Download
+
+Archives for every release are on the
+[Releases](https://github.com/deepch/RTSPtoRTMP/releases/latest) page:
+
+| Archive | For |
+|---|---|
+| `linux_amd64` | Linux on x86-64 PCs and servers |
+| `linux_386` | Linux on 32-bit x86 |
+| `linux_arm64` | Raspberry Pi 3/4/5 with a 64-bit OS, ARM servers, most ARM NAS and TV boxes |
+| `linux_armv7` | Raspberry Pi 2/3/4 with a 32-bit OS, older ARM boards |
+| `linux_armv6` | Raspberry Pi Zero and 1 |
+| `linux_mips`, `linux_mipsle` | MIPS routers (OpenWrt); soft float, so no FPU is needed |
+| `linux_mips64`, `linux_mips64le`, `linux_riscv64`, `linux_loong64`, `linux_ppc64le`, `linux_s390x` | other Linux CPUs |
+| `windows_amd64`, `windows_386`, `windows_arm64` | Windows (`.zip`) |
+| `darwin_arm64`, `darwin_amd64` | macOS on Apple silicon, on Intel |
+| `freebsd_*`, `openbsd_*`, `netbsd_*` | the BSDs; `freebsd_amd64` also for pfSense and OPNsense |
+
+Each archive holds the binary, a sample `config.json`, the README and the
+license. Check a download against `SHA256SUMS`:
+
+```bash
+sha256sum -c SHA256SUMS --ignore-missing
+```
+
+macOS refuses to start an unsigned program downloaded from the internet;
+clear the quarantine flag once:
+
+```bash
+xattr -d com.apple.quarantine ./rtsptortmp
+```
+
 ### From source
 
 ```bash
 git clone https://github.com/deepch/RTSPtoRTMP
 cd RTSPtoRTMP
-CGO_ENABLED=0 go build -trimpath -o rtsptortmp .
+make build
 ./rtsptortmp -config config.json
 ```
 
 The binary has the status page inside and no dependencies; copy it
-anywhere. `build.cmd` cross-compiles for Windows, Linux (x86, ARM) and
-macOS.
+anywhere. `make dist` builds the release archives for every platform into `dist/`.
 
 ### Docker
 
 ```bash
-docker build -t rtsptortmp .
 docker run -d --name rtmp --restart unless-stopped -p 8083:8083 \
-  -v $PWD/config.json:/app/config.json rtsptortmp
+  -v $PWD/config.json:/app/config.json ghcr.io/deepch/rtsptortmp:1
 ```
+
+Images: `linux/amd64`, `linux/arm64` and `linux/arm/v7`. Tags `latest`, `1`, `1.0`, `1.0.0` follow the
+releases; pin a full version for reproducible deployments. To build the
+image yourself: `make docker`.
 
 Only outgoing connections are needed for the streams (RTSP to the
 cameras, port 1935 or 443 to the services); port 8083 is the status
