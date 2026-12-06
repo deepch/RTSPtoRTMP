@@ -1,12 +1,13 @@
 {
+  "server": {
+    "http_port": ":8083"
+  },
   "streams": {
-    "H264_AAC": {
-      "on_demand": false,
-      "url": "YOU_RTSP_CAMERA_URL",
-      "broadcast": {
-        "enable": true,
-        "url": "rtmp://a.rtmp.youtube.com/live2/YOU_YOUTUBE_KEY"
-      }
+    "camera": {
+      "url": "rtsp://user:password@192.168.1.10:554/stream1",
+      "push": [
+        "rtmp://a.rtmp.youtube.com/live2/YOUR-STREAM-KEY"
+      ]
     }
   }
 }

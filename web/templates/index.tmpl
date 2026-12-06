@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>RTSPtoRTMP</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Ccircle cx='16' cy='16' r='4' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="min-h-screen bg-[#f6f7f9] text-slate-900 antialiased">
+  <header class="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur">
+    <div class="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
+      <a href="/" class="flex shrink-0 items-center gap-2.5 font-semibold tracking-tight">
+        <span class="grid size-7 place-items-center rounded-lg bg-slate-900 text-white">
+          <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5"/></svg>
+        </span>
+        RTSPtoRTMP
+      </a>
+      <p id="updated" class="ml-auto flex items-center gap-2 text-xs text-slate-400">
+        <span id="pulse" class="size-1.5 rounded-full bg-slate-300"></span>
+        <span id="updated-text">Live status</span>
+      </p>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-8">
+    <section id="summary" class="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4"></section>
+    <section id="streams" class="flex flex-col gap-5"></section>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
