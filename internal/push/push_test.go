@@ -86,9 +86,13 @@ func publish(t *testing.T, c fixture.Clip, url, audio string, d time.Duration) S
 	t.Helper()
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
-	p := New("cam", stream(t, ctx, c), url, Options{Audio: audio, Logf: t.Logf})
+	// ffmpeg may still be starting: retry a refused dial quickly.
+	p := New("cam", stream(t, ctx, c), url, Options{Audio: audio, Logf: t.Logf, RetryMin: 100 * time.Millisecond})
 	done := make(chan struct{})
 	go func() { p.Run(ctx); close(done) }()
+	for deadline := time.Now().Add(10 * time.Second); p.Status().State != StateLive && time.Now().Before(deadline); {
+		time.Sleep(10 * time.Millisecond)
+	}
 	time.Sleep(d)
 	st := p.Status()
 	cancel()
