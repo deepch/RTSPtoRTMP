@@ -8,7 +8,6 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
-	"regexp"
 	"strings"
 	"sync"
 	"testing"
@@ -126,7 +125,7 @@ func TestIndex(t *testing.T) {
 	s := setup(t, true)
 	w := get(t, s, "/")
 	body := w.Body.String()
-	if w.Code != 200 || !strings.Contains(body, "Lobby") || !strings.Contains(body, "/static/js/app.js") {
+	if w.Code != 200 || !strings.Contains(body, "/static/js/app.js") {
 		t.Fatalf("%d %s", w.Code, body)
 	}
 	for _, secret := range []string{"hunter2", "abcd-efgh", "secret-key"} {
@@ -134,16 +133,6 @@ func TestIndex(t *testing.T) {
 			t.Errorf("page shows %q", secret)
 		}
 	}
-	// The first render is the same JSON as the API, for the script.
-	m := regexp.MustCompile(`(?s)<script id="initial" type="application/json">(.*?)</script>`).FindStringSubmatch(body)
-	if m == nil {
-		t.Fatal("no initial data")
-	}
-	var data []StreamStatus
-	if err := json.Unmarshal([]byte(m[1]), &data); err != nil || len(data) != 1 || data[0].Name != "Lobby" {
-		t.Errorf("initial data %v %q", err, m[1])
-	}
-
 	w = get(t, s, "/static/js/app.js")
 	if b, _ := io.ReadAll(w.Body); w.Code != 200 || !strings.Contains(string(b), "/api/streams") {
 		t.Errorf("app.js: %d", w.Code)

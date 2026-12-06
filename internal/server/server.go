@@ -93,7 +93,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) index(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-store")
-	if err := s.tmpl.ExecuteTemplate(w, "index.tmpl", map[string]any{"Streams": s.status()}); err != nil {
+	if err := s.tmpl.ExecuteTemplate(w, "index.tmpl", nil); err != nil {
 		log.Printf("http: render: %v", err)
 	}
 }

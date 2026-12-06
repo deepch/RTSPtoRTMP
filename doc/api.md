@@ -77,9 +77,7 @@ the listed ones.
 
 ## GET /
 
-The status page. Its first render embeds the same JSON in
-`<script id="initial" type="application/json">`; then it polls
-`/api/streams` every 2 s.
+The status page. It loads `/api/streams` at once and then every 2 s.
 
 ## Monitoring
 

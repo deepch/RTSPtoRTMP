@@ -77,9 +77,9 @@
           </div>
         </div>
         <dl class="grid grid-cols-3 gap-4 pl-[22px] text-right text-sm tabular-nums sm:w-80 sm:pl-0">
-          <div><dt class="text-xs text-slate-400">Bitrate</dt><dd class="font-medium">${fmtRate(live ? t.bitrate : 0)}</dd></div>
-          <div><dt class="text-xs text-slate-400">Sent</dt><dd class="font-medium">${fmtBytes(t.bytes)}</dd></div>
-          <div><dt class="text-xs text-slate-400">Connects</dt><dd class="font-medium">${t.sessions}</dd></div>
+          <div><dt class="text-xs text-slate-400">Bitrate</dt><dd class="font-medium">${fmtRate(live ? Number(t.bitrate) : 0)}</dd></div>
+          <div><dt class="text-xs text-slate-400">Sent</dt><dd class="font-medium">${fmtBytes(Number(t.bytes))}</dd></div>
+          <div><dt class="text-xs text-slate-400">Connects</dt><dd class="font-medium">${Number(t.sessions) || 0}</dd></div>
         </dl>
       </li>`;
   }
@@ -138,6 +138,5 @@
     setTimeout(refresh, failures ? 5000 : 2000);
   }
 
-  try { render(JSON.parse($("initial").textContent) || []); } catch {}
-  setTimeout(refresh, 2000);
+  refresh();
 })();
