@@ -176,7 +176,7 @@ The push tests publish to `ffmpeg -listen 1` acting as an RTMP server and
 check what it received with `ffprobe` (skipped when ffmpeg is not
 installed).
 
-A release is a tag: `git tag v1.2.3 && git push origin v1.2.3`. The
+Publish a GitHub release for a version tag such as `v1.2.3`. The
 Release workflow tests, builds the archives for every platform, attaches
 them with `SHA256SUMS` to a GitHub release and pushes the Docker image
 to `ghcr.io/deepch/rtsptortmp` (tags `1.2.3`, `1.2`, `1`, `latest`).
