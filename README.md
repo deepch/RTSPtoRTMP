@@ -1,4 +1,14 @@
+**English** · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
+
 # RTSPtoRTMP
+
+[![Go 1.26.0](https://img.shields.io/badge/Go-1.26.0-007d9c)](go.mod) [![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+[Guide](doc/guide.md) · [API](doc/api.md) · [Configuration](config.json) · [Compose](doc/compose.yaml) · [Downloads v1.0.0](https://github.com/deepch/RTSPtoRTMP/releases/tag/v1.0.0) (`./rtsptortmp -version`)
+
+**Media path** · RTSP → RTMP · H.264 / H.265 · AAC
+
+Send one camera to multiple RTMP destinations. Each reconnects independently.
 
 Push RTSP cameras to YouTube Live, Twitch, Facebook, Kick, nginx-rtmp,
 mediamtx or any other RTMP server. The camera's H.264/H.265 and AAC are
@@ -57,7 +67,7 @@ Docker, for `linux/amd64`, `linux/arm64` and `linux/arm/v7`:
 
 ```bash
 docker run -d --restart unless-stopped -p 8083:8083 \
-  -v $PWD/config.json:/app/config.json ghcr.io/deepch/rtsptortmp
+  -v $PWD/config.json:/app/config.json ghcr.io/deepch/rtsptortmp:1.0.0
 ```
 
 From source, with Go 1.26 or newer:
@@ -107,7 +117,7 @@ flowchart LR
   },
   "streams": {
     "garage": {
-      "url": "rtsp://user:password@192.168.1.10:554/Streaming/Channels/101",
+      "url": "rtsp://127.0.0.1:554/Streaming/Channels/101",
       "push": [
         "rtmp://a.rtmp.youtube.com/live2/xxxx-xxxx-xxxx-xxxx-xxxx",
         "rtmps://live-api-s.facebook.com:443/rtmp/FB-xxxxxxxx"
@@ -184,3 +194,68 @@ to `ghcr.io/deepch/rtsptortmp` (tags `1.2.3`, `1.2`, `1`, `latest`).
 ## License
 
 MIT. Author: [deepch](https://github.com/deepch).
+
+## Local setup · Go 1.26.0+
+
+Use a test source you control. Keep credentials outside the checkout. Run one server at a time. Replace the example address with your own source before sharing this service.
+
+```sh
+git clone https://github.com/deepch/RTSPtoRTMP.git
+cd RTSPtoRTMP
+go run . -config config.json
+```
+
+### Local sample · [config.json](config.json)
+
+```json
+{
+  "server": {
+    "http_port": ":8083"
+  },
+  "streams": {
+    "camera": {
+      "url": "rtsp://127.0.0.1:8554/demo",
+      "push": [
+        "rtmp://127.0.0.1:1935/output"
+      ]
+    }
+  }
+}
+```
+
+Start [MediaMTX](https://github.com/bluenviron/mediamtx) on the same host, then run this synthetic publisher in a separate terminal. Stop it with Ctrl+C.
+
+```sh
+ffmpeg -re -f lavfi -i testsrc2=size=640x360:rate=25 -c:v libx264 -bf 0 -g 25 -f rtsp -rtsp_transport tcp rtsp://127.0.0.1:8554/demo
+```
+
+Check the destination and bitrate on the status page.
+
+<http://127.0.0.1:8083/> · [API](doc/api.md) `GET /api/streams`
+
+### Docker Compose · Linux
+
+Build the image locally. The Compose example uses host networking on Linux. Use a private network.
+
+```sh
+docker compose -f doc/compose.yaml up --build
+```
+
+```sh
+docker pull ghcr.io/deepch/rtsptortmp:1.0.0
+docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/deepch/rtsptortmp:1.0.0
+curl -fsS http://127.0.0.1:8083/api/streams
+```
+
+For a repeatable deployment, use the printed repository digest as the image reference.
+
+In a container, loopback points to the container. For a source on the host, use a reachable address in a private copy of the configuration.
+
+### Verify the checkout
+
+```sh
+go test -short ./...
+python3 .github/check_docs.py
+```
+
+Related projects · [RTSPtoWeb](https://github.com/deepch/RTSPtoWeb) · [RTSPtoWebRTC](https://github.com/deepch/RTSPtoWebRTC) · [vdk](https://github.com/deepch/vdk) · [MIT](LICENSE)

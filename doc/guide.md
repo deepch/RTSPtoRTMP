@@ -118,12 +118,12 @@ password: `@` → `%40`, `:` → `%3A`, `#` → `%23`, `/` → `%2F`.
 
 | Vendor | Main stream | Sub stream |
 |---|---|---|
-| Hikvision, HiLook | `rtsp://user:pass@ip:554/Streaming/Channels/101` | `.../Channels/102` |
-| Dahua, Amcrest, Lorex | `rtsp://user:pass@ip:554/cam/realmonitor?channel=1&subtype=0` | `subtype=1` |
-| Reolink | `rtsp://user:pass@ip:554/h264Preview_01_main` | `h264Preview_01_sub` |
-| Axis | `rtsp://user:pass@ip/axis-media/media.amp` | `?resolution=640x360` |
-| TP-Link Tapo | `rtsp://user:pass@ip:554/stream1` | `stream2` |
-| Uniview | `rtsp://user:pass@ip:554/media/video1` | `media/video2` |
+| Hikvision, HiLook | `rtsp://camera.example:554/Streaming/Channels/101` | `.../Channels/102` |
+| Dahua, Amcrest, Lorex | `rtsp://camera.example:554/cam/realmonitor?channel=1&subtype=0` | `subtype=1` |
+| Reolink | `rtsp://camera.example:554/h264Preview_01_main` | `h264Preview_01_sub` |
+| Axis | `rtsp://camera.example/axis-media/media.amp` | `?resolution=640x360` |
+| TP-Link Tapo | `rtsp://camera.example:554/stream1` | `stream2` |
+| Uniview | `rtsp://camera.example:554/media/video1` | `media/video2` |
 | ONVIF cameras | ask the camera: ONVIF Device Manager shows the stream URI | |
 
 `rtsps://` works too. The certificate is verified; for a camera with a
@@ -161,7 +161,7 @@ One RTSP session feeds every target; each target reconnects on its own:
 
 ```json
 "stream": {
-  "url": "rtsp://admin:pass@192.168.1.10/Streaming/Channels/101",
+  "url": "rtsp://127.0.0.1/Streaming/Channels/101",
   "push": [
     "rtmp://a.rtmp.youtube.com/live2/KEY-1",
     "rtmp://live.twitch.tv/app/KEY-2",
@@ -288,7 +288,7 @@ journalctl -u rtsptortmp -f
 ```
 push "garage": publishing H.264 1920×1080 + silent AAC
 push "garage": dial tcp 142.250.0.1:1935: i/o timeout
-stream "garage": rtsp rtsp://admin:xxxxx@192.168.1.10/...: connection refused
+stream "garage": rtsp rtsp://127.0.0.1/...: connection refused
 ```
 
 `push` lines are about the RTMP side, `stream` lines about the camera.
