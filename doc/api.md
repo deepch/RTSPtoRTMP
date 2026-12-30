@@ -15,7 +15,7 @@ curl -s http://127.0.0.1:8083/api/streams
 [
   {
     "name": "Lobby",
-    "source": "rtsp://admin:xxxxx@192.168.1.20/stream1",
+    "source": "rtsp://127.0.0.1/stream1",
     "camera": "connected",
     "tracks": ["H.264 1280×720"],
     "audio": "auto",
